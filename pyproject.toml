@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-egress-ssrf-policy-proxy"
+version = "0.1.0"
+description = "Enforces domain/IP egress allowlists for agent HTTP tools, blocking private, metadata, IPv6-mapped, and userinfo URLs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+agent-egress-ssrf-policy-proxy = "agent_egress_ssrf_policy_proxy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_egress_ssrf_policy_proxy*"]
